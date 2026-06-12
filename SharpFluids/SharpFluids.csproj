@@ -32,26 +32,14 @@
 
   <ItemGroup>
     <None Include="SharpFluids.targets" PackagePath="build\" Pack="true" />
-	<None Include="CoolProp32.dll" PackagePath="build\" Pack="true" />
-    <None Include="CoolProp64.dll" PackagePath="build\" Pack="true" />
-    <None Include="libCoolProp64.so" PackagePath="build\" Pack="true" />
-  
-	<None Update="CoolProp32.dll">
-		<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		<PackagePath>build\</PackagePath>
-		<Pack>true</Pack>
-	</None>
-	<None Update="CoolProp64.dll">
-		<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		<PackagePath>build\</PackagePath>
-		<Pack>true</Pack>
-	</None>
-	<None Update="libCoolProp64.so">
-		<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		<PackagePath>build\</PackagePath>
-		<Pack>true</Pack>
-	</None>
   </ItemGroup>
+
+  <!--
+    The native CoolProp library is NOT shipped with this package any more.
+    Consumers must provide CoolProp.dll (built as CoolPropCsharp.dll from the
+    CoolProp repo with -DCOOLPROP_CSHARP_MODULE=ON) next to the application.
+    See CoolPropFiles\README.md.
+  -->
 
 
 

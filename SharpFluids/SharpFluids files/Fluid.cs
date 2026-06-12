@@ -144,8 +144,8 @@ namespace SharpFluids
                 if (Media.Mix is not MixType.None)
                 {
                     //Fraction
-                    FractionMin = REF.keyed_output(Parameters.ifraction_min);
-                    FractionMax = REF.keyed_output(Parameters.ifraction_max);
+                    FractionMin = REF.keyed_output(parameters.ifraction_min);
+                    FractionMax = REF.keyed_output(parameters.ifraction_max);
                 }
 
                 if (REF.backend_name() is "HelmholtzEOSBackend" && Media.Mix is MixType.None)
@@ -196,7 +196,7 @@ namespace SharpFluids
                 }
                 else
                 {
-                    T_freeze = Temperature.FromKelvins(REF.keyed_output(Parameters.iT_freeze));
+                    T_freeze = Temperature.FromKelvins(REF.keyed_output(parameters.iT_freeze));
                 }
 
                 Enthalpy = REF.hmass();
@@ -549,13 +549,13 @@ namespace SharpFluids
                 {
                     Media.MassFration = fraction;
                     REF.set_mass_fractions(new DoubleVector(new double[] { (double)fraction/100 }));
-                    T_freeze = Temperature.FromKelvins(REF.keyed_output(Parameters.iT_freeze));
+                    T_freeze = Temperature.FromKelvins(REF.keyed_output(parameters.iT_freeze));
                 }
                 else if (Media.Mix == MixType.Vol)
                 {
                     Media.MassFration = fraction;
                     REF.set_volu_fractions(new DoubleVector(new double[] { (double)fraction/100 }));
-                    T_freeze = Temperature.FromKelvins(REF.keyed_output(Parameters.iT_freeze));
+                    T_freeze = Temperature.FromKelvins(REF.keyed_output(parameters.iT_freeze));
                 }
             }
 
@@ -641,8 +641,8 @@ namespace SharpFluids
 
             if (Media.BackendType == "INCOMP")
             {
-                var min = REF.keyed_output(Parameters.ifraction_min) * 100;
-                var max = REF.keyed_output(Parameters.ifraction_max) * 100;
+                var min = REF.keyed_output(parameters.ifraction_min) * 100;
+                var max = REF.keyed_output(parameters.ifraction_max) * 100;
                 if (fraction < min)
                     throw new System.ArgumentException("Selected fraction is below the limit");
                 else if (fraction > max)
