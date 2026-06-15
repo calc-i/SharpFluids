@@ -184,6 +184,7 @@ namespace SharpFluids
                         SoundSpeed = REF.speed_sound();
                         MolarMass = REF.molar_mass();
                         Compressibility = REF.compressibility_factor();
+                        IsothermalCompressibility = REF.keyed_output(Parameters.iisothermal_compressibility);
 
                     }
 
@@ -306,6 +307,7 @@ namespace SharpFluids
             Conductivity = null;
             MolarMass = null;
             Compressibility = 0;
+            IsothermalCompressibility = 0;
             InternalEnergy = null;
 
             //Removed cache values
@@ -356,6 +358,7 @@ namespace SharpFluids
             FailState = other.FailState;
             MolarMass = other.MolarMass;
             Compressibility = other.Compressibility;
+            IsothermalCompressibility = other.IsothermalCompressibility;
             InternalEnergy = other.InternalEnergy;
             Phase = other.Phase;
             T_freeze = other.T_freeze;
@@ -762,6 +765,7 @@ namespace SharpFluids
             var Local = new Fluid(Media)
             {
                 Compressibility = Compressibility,
+                IsothermalCompressibility = IsothermalCompressibility,
                 Conductivity = Conductivity,
                 Cp = Cp,
                 //Local.CriticalEnthalpy = CriticalEnthalpy;

@@ -166,6 +166,15 @@ namespace SharpFluids
         public double Compressibility { get; protected set; }
 
         /// <summary>
+        /// Get the isothermal compressibility of the <see cref="Fluid"/> [1/Pa].
+        /// <br>Defined as κ_T = -(1/V)(∂V/∂P)_T = (1/ρ)(∂ρ/∂P)_T.</br>
+        /// <br>Distinct from <see cref="Compressibility"/>, which is the dimensionless Z factor.</br>
+        /// </summary>
+        [JsonProperty(PropertyName = "kT", DefaultValueHandling = DefaultValueHandling.IgnoreAndPopulate)]
+        //[JsonProperty]
+        public double IsothermalCompressibility { get; protected set; }
+
+        /// <summary>
         /// Get the Quality of the <see cref="Fluid"/>. 
         /// <br>It is the Mass fraction of vapour in fluid</br>
         /// <br>Quality = 0 => 0% vapour</br>
